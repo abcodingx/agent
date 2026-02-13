@@ -19,7 +19,7 @@ import (
 	"time"
 
 	"github.com/ebi-yade/altsvc-go"
-	"github.com/nezhahq/service"
+	"github.com/abcodingx/service"
 	ping "github.com/prometheus-community/pro-bing"
 	"github.com/quic-go/quic-go/http3"
 	utls "github.com/refraction-networking/utls"
@@ -30,14 +30,14 @@ import (
 	"google.golang.org/grpc/credentials/insecure"
 	"google.golang.org/grpc/resolver"
 
-	"github.com/nezhahq/agent/model"
-	fm "github.com/nezhahq/agent/pkg/fm"
-	"github.com/nezhahq/agent/pkg/monitor"
-	"github.com/nezhahq/agent/pkg/processgroup"
-	"github.com/nezhahq/agent/pkg/pty"
-	"github.com/nezhahq/agent/pkg/util"
-	utlsx "github.com/nezhahq/agent/pkg/utls"
-	pb "github.com/nezhahq/agent/proto"
+	"github.com/abcodingx/agent/model"
+	fm "github.com/abcodingx/agent/pkg/fm"
+	"github.com/abcodingx/agent/pkg/monitor"
+	"github.com/abcodingx/agent/pkg/processgroup"
+	"github.com/abcodingx/agent/pkg/pty"
+	"github.com/abcodingx/agent/pkg/util"
+	utlsx "github.com/abcodingx/agent/pkg/utls"
+	pb "github.com/abcodingx/agent/proto"
 )
 
 // Agent 运行时参数。如需添加新参数，记得同时在 service.go 中添加
@@ -150,8 +150,8 @@ func init() {
 	agentCmd.PersistentFlags().BoolVar(&agentCliParam.DisableCommandExecute, "disable-command-execute", false, "禁止在此机器上执行命令")
 	agentCmd.PersistentFlags().BoolVar(&agentCliParam.DisableNat, "disable-nat", false, "禁止此机器内网穿透")
 	agentCmd.PersistentFlags().BoolVar(&agentCliParam.DisableSendQuery, "disable-send-query", false, "禁止此机器发送TCP/ICMP/HTTP请求")
-	agentCmd.PersistentFlags().BoolVar(&agentCliParam.DisableAutoUpdate, "disable-auto-update", false, "禁用自动升级")
-	agentCmd.PersistentFlags().BoolVar(&agentCliParam.DisableForceUpdate, "disable-force-update", false, "禁用强制升级")
+	agentCmd.PersistentFlags().BoolVar(&agentCliParam.DisableAutoUpdate, "disable-auto-update", true, "禁用自动升级")
+	agentCmd.PersistentFlags().BoolVar(&agentCliParam.DisableForceUpdate, "disable-force-update", true, "禁用强制升级")
 	agentCmd.PersistentFlags().BoolVar(&agentCliParam.UseIPv6CountryCode, "use-ipv6-countrycode", false, "使用IPv6的位置上报")
 	agentCmd.PersistentFlags().BoolVar(&agentConfig.GPU, "gpu", false, "启用GPU监控")
 	agentCmd.PersistentFlags().BoolVar(&agentConfig.Temperature, "temperature", false, "启用温度监控")
@@ -472,9 +472,9 @@ func reportHost() bool {
 // 	var latest *selfupdate.Release
 // 	var err error
 // 	if monitor.CachedCountryCode != "cn" && !agentCliParam.UseGiteeToUpgrade {
-// 		latest, err = selfupdate.UpdateSelf(v, "nezhahq/agent")
+// 		latest, err = selfupdate.UpdateSelf(v, "abcodingx/agent")
 // 	} else {
-// 		latest, err = selfupdate.UpdateSelfGitee(v, "naibahq/agent")
+// 		latest, err = selfupdate.UpdateSelfGitee(v, "abcodingx/agent")
 // 	}
 // 	if err != nil {
 // 		printf("更新失败: %v", err)

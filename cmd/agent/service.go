@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/nezhahq/service"
+	"github.com/abcodingx/service"
 	"github.com/spf13/cobra"
 )
 

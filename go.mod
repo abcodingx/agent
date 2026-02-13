@@ -1,4 +1,4 @@
-module github.com/nezhahq/agent
+module github.com/abcodingx/agent
 
 go 1.20
 
@@ -13,7 +13,7 @@ require (
 	github.com/iamacarpet/go-winpty v1.0.4
 	github.com/jaypipes/ghw v0.12.0
 	github.com/json-iterator/go v1.1.12
-	github.com/nezhahq/service v0.0.0-20240704142721-eba37f9cc709
+	github.com/abcodingx/service v0.0.1
 	github.com/prometheus-community/pro-bing v0.4.1
 	github.com/quic-go/quic-go v0.40.1
 	github.com/refraction-networking/utls v1.6.3
